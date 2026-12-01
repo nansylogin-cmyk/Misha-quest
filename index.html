@@ -16,5 +16,25 @@
 <p>Вам понадобится специальное оборудование. Отправляйтесь <a class="secret-link" href="pickup.html" aria-label="Открыть место получения оборудования">сюда<span class="link-arrow">↗</span></a>, чтобы его получить.</p>
 <p>И постарайтесь не потеряться по дороге.</p>
 </div><div class="transmission-foot"><span>КАНАЛ: M-001</span><span>● ПЕРЕДАЧА ЗАВЕРШЕНА</span></div></article>
+
+<section class="case-section" id="case-check" aria-labelledby="case-title">
+  <div class="eyebrow"><span class="line"></span>ДЕЛО М-001 / ПРОВЕРКА ВЕРСИИ</div>
+  <div class="case-panel">
+    <div class="case-small">ДОСТУП К СЛЕДУЮЩЕМУ ФАЙЛУ: ОГРАНИЧЕН</div>
+    <h2 id="case-title">Есть кого исключить?</h2>
+    <p>Полагаю, вы уже изучили материалы дела и провели хотя бы одно расследование, не выходя из браузера.</p>
+    <p>Назовите подозреваемого, которого можно исключить из числа непосредственных исполнителей. Мне нужно <strong>его прозвище</strong>.</p>
+    <form id="suspect-form" class="suspect-form" autocomplete="off">
+      <label for="suspect-answer">ИМЯ / ПРОЗВИЩЕ ПОДОЗРЕВАЕМОГО</label>
+      <div class="answer-row"><input id="suspect-answer" name="suspect" type="text" placeholder="Введите ответ" required spellcheck="false" maxlength="80"><button type="submit">ПРОВЕРИТЬ ↗</button></div>
+      <p class="answer-feedback" id="suspect-feedback" aria-live="polite"></p>
+    </form>
+    <div class="unlocked" id="suspect-unlocked" hidden>
+      <div class="case-small success">● ВЕРСИЯ ПОДТВЕРЖДЕНА / ДОСТУП ОТКРЫТ</div>
+      <p>Неплохо. Человек, находившийся в Новосибирске, вряд ли успел бы заодно совершить утреннюю прогулку с вашей собакой в Москве. Продолжайте в том же духе — иногда это даже похоже на мышление.</p>
+      <a class="case-cta" href="camera.html">ОТКРЫТЬ МАТЕРИАЛЫ С КАМЕРЫ ↗</a>
+    </div>
+  </div>
+</section>
 <footer class="footer"><span>SECURE CONNECTION · M–001</span><span>НЕ ПЕРЕДАВАЙТЕ МАТЕРИАЛЫ ТРЕТЬИМ ЛИЦАМ</span></footer>
-</main><dialog id="lightbox" class="lightbox"><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Закрыть">×</button><img id="lightbox-image" alt=""><p>Нажмите за пределами изображения или ×, чтобы закрыть</p></dialog><script src="main.js"></script></body></html>
+</main><dialog id="lightbox" class="lightbox"><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Закрыть">×</button><img id="lightbox-image" alt=""><p>Нажмите за пределами изображения или ×, чтобы закрыть</p></dialog><script src="main.js"></script><script src="investigation.js"></script></body></html>
