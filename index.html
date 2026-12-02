@@ -18,4 +18,20 @@
 </div><div class="transmission-foot"><span>КАНАЛ: M-001</span><span>● ПЕРЕДАЧА ЗАВЕРШЕНА</span></div></article>
 
 <footer class="footer"><span>SECURE CONNECTION · M–001</span><span>НЕ ПЕРЕДАВАЙТЕ МАТЕРИАЛЫ ТРЕТЬИМ ЛИЦАМ</span></footer>
-</main><dialog id="lightbox" class="lightbox"><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Закрыть">×</button><img id="lightbox-image" alt=""><p>Нажмите за пределами изображения или ×, чтобы закрыть</p></dialog><script src="main.js"></script></body></html>
+</main><dialog id="lightbox" class="lightbox"><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Закрыть">×</button><img id="lightbox-image" alt=""><p>Нажмите за пределами изображения или ×, чтобы закрыть</p></dialog><script src="main.js"></script><style id="m001-incoming-notification-style">
+.m001-incoming-notification{position:fixed;z-index:999;top:max(18px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);width:min(92vw,420px);text-decoration:none;color:#f3f5f8;background:#25323ff5;border:1px solid #6c8493;border-radius:17px;padding:14px 16px;box-shadow:0 12px 40px #000b;transition:transform .5s ease;backdrop-filter:blur(15px);font:13px/1.5 var(--sans);display:block}
+.m001-incoming-notification.is-visible{transform:translate(-50%,0)}
+.m001-incoming-notification .n-head{display:flex;align-items:center;gap:8px;font:10px var(--mono);letter-spacing:.07em;color:#9fc5bc;margin-bottom:8px}
+.m001-incoming-notification .n-icon{display:inline-grid;place-items:center;background:#3d2330;border-radius:6px;color:#ed98a5;width:27px;height:27px;font-size:19px}
+.m001-incoming-notification strong{font-size:15px;display:block;margin-bottom:3px}
+</style>
+<a class="m001-incoming-notification" id="m001-incoming-notification" href="anonymous-chat.html" hidden>
+<span class="n-head"><span class="n-icon">◈</span> M–001 · ENCRYPTED CHANNEL <span style="margin-left:auto">СЕЙЧАС</span></span>
+<strong>Входящее сообщение</strong>Аноним: Вы готовы назвать имя преступника?
+<div style="color:#87a3b2;font-size:11px;margin-top:8px">Нажмите, чтобы открыть защищённый чат</div></a>
+<script>
+(()=>{if(new URLSearchParams(location.search).get('incoming')!=='1')return;
+const n=document.getElementById('m001-incoming-notification');n.hidden=false;
+setTimeout(()=>n.classList.add('is-visible'),2200);
+})();
+</script></body></html>
