@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b11"><title>M–001 · Входящее сообщение</title><link rel="stylesheet" href="styles.css">
+<style>
+.chat-shell{max-width:670px;margin:0 auto 55px;border:1px solid #3b4451;border-radius:15px;overflow:hidden;background:linear-gradient(150deg,#151c26,#101720);box-shadow:0 20px 70px #0006}
+.chat-top{background:#0d141e;border-bottom:1px solid #35404e;display:flex;align-items:center;gap:12px;padding:17px 19px}
+.chat-avatar{height:42px;width:42px;display:grid;place-items:center;border:1px solid #794752;background:#341e29;color:#e9a1aa;border-radius:50%;font-size:23px}
+.chat-title{font-weight:800;letter-spacing:.1em;font-size:13px}.chat-sub{font:10px var(--mono);color:#89b6a1;margin-top:5px}
+.chat-lock{margin-left:auto;color:#7a8b99}
+.chat-stream{min-height:290px;padding:25px 20px 17px;display:flex;flex-direction:column;gap:18px}
+.msg{max-width:86%;font-size:15px;line-height:1.75;padding:12px 16px;border:1px solid #374454;border-radius:14px 14px 14px 3px;background:#1f2935;align-self:flex-start;animation:msgin .45s ease both;white-space:pre-line}
+.msg.mine{align-self:flex-end;background:#204a40;border-color:#42796a;border-radius:14px 14px 3px 14px}
+.msg .time{font:10px var(--mono);color:#879aab;margin-top:5px;text-align:right}
+.msg.mine .time{color:#a1cabd}
+.msg strong{font-weight:800;color:#ffd9de}
+.chat-input{padding:14px 16px;border-top:1px solid #374454;display:flex;align-items:center;gap:9px;background:#111923}
+.chat-input .preset{flex:1;min-width:0;color:#e8f4ec;background:#1e3030;border:1px solid #406a5d;border-radius:10px;padding:13px;line-height:1.4;font-size:13px}
+.chat-input button,.next-btn{background:#e5a0a9;color:#211720;border:0;border-radius:10px;padding:13px 15px;font-weight:800;cursor:pointer}
+.chat-input button:disabled{opacity:.5;cursor:default}
+.system-line{font:10px var(--mono);text-align:center;letter-spacing:.1em;color:#8195a9;margin:6px 0}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:16px 19px;border-radius:12px;background:#1f2935}
+.typing i{background:#8da0b0;border-radius:50%;height:6px;width:6px;animation:pulse 1s infinite alternate}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.next-panel{text-align:center;padding:0 22px 24px}
+.next-btn{display:inline-block;text-decoration:none;padding:15px 20px;letter-spacing:.04em}
+@keyframes pulse{from{opacity:.3;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:650px){.chat-stream{min-height:330px;padding:32px 28px}.chat-input{padding:18px 23px}}
+</style></head>
+<body><div class="noise" aria-hidden="true"></div><main class="shell">
+<header class="top"><a class="brand" href="index.html"><span class="brand-sign">◈</span><span><strong>M–001</strong><small>ENCRYPTED CHANNEL</small></span></a><div class="online"><span class="dot"></span>АКТИВНОЕ СОЕДИНЕНИЕ</div></header>
+<section class="hero" style="padding-bottom:22px"><div class="eyebrow"><span class="line"></span>ЗАЩИЩЁННЫЙ КАНАЛ / 005</div><h1 style="font-size:clamp(34px,7vw,60px)">НОВОЕ<br><em>СООБЩЕНИЕ.</em></h1><p class="hero-sub">КОРРЕСПОНДЕНТ НЕ УСТАНОВЛЕН · СЕАНС АКТИВЕН</p></section>
+<section class="chat-shell" aria-label="Переписка с анонимным отправителем">
+<div class="chat-top"><div class="chat-avatar">?</div><div><div class="chat-title">АНОНИМ</div><div class="chat-sub">● в сети · канал защищён</div></div><div class="chat-lock">▣</div></div>
+<div class="chat-stream" id="chat-stream" aria-live="polite">
+<div class="system-line">СОЕДИНЕНИЕ УСТАНОВЛЕНО · M–001</div>
+<div class="msg" id="opening">Вы готовы назвать имя преступника?<div class="time">сейчас</div></div>
+</div>
+<div class="chat-input" id="reply-controls"><div class="preset">Мы знаем, что ты хотел подставить Дениса!!</div><button id="reply-send" type="button" aria-label="Отправить сообщение">➤</button></div>
+<div class="next-panel" id="next-panel" hidden><div class="system-line" style="margin:15px 0 17px">ПОЛУЧЕН НОВЫЙ ЗАШИФРОВАННЫЙ ФАЙЛ</div><a class="next-btn" href="ransom.html">ПРОСМОТРЕТЬ ТРЕБОВАНИЯ ↗</a></div>
+</section>
+<footer class="footer"><span>SECURE CONNECTION · M–001</span><span>СОДЕРЖИМОЕ СЕАНСА КОНФИДЕНЦИАЛЬНО</span></footer>
+</main><script>
+(()=>{const stream=document.getElementById('chat-stream'),btn=document.getElementById('reply-send'),controls=document.getElementById('reply-controls'),next=document.getElementById('next-panel');
+const add=(message,mine=false,rich=false)=>{const box=document.createElement('div');box.className='msg'+(mine?' mine':'');if(rich)box.innerHTML=message;else box.textContent=message;const t=document.createElement('div');t.className='time';t.textContent='сейчас';box.appendChild(t);stream.appendChild(box);box.scrollIntoView({behavior:'smooth',block:'nearest'});return box};
+const typing=()=>{const el=document.createElement('div');el.className='typing';el.innerHTML='<i></i><i></i><i></i>';stream.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});return el};
+btn.addEventListener('click',()=>{btn.disabled=true;controls.hidden=true;add('Мы знаем, что ты хотел подставить Дениса!!',true);
+setTimeout(()=>{const el=typing();setTimeout(()=>{el.remove();add('Well, well, well...');setTimeout(()=>{add('Похоже, вы не так глупы, как я рассчитывал.\n\nПризнаться, я надеялся, что история с Денисом займёт вас немного дольше. Но вы меня удивили.');setTimeout(()=>{add('Впрочем, теперь это уже неважно.');setTimeout(()=>{add('<strong>Шутки кончились.</strong><br>Пора перейти к делу. У меня есть требования.',false,true);next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'nearest'});},1100)},1400)},1600)},1300)},800);
+});})();
+</script></body></html>
