@@ -16,6 +16,7 @@
 .upload-preview{margin:18px 0 0;padding:8px;border:1px solid var(--border);border-radius:8px;background:#0c1119}
 .upload-preview img{display:block;width:100%;max-height:460px;object-fit:contain;border-radius:4px}
 .upload-preview[hidden]{display:none}
+.archive-access{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}.archive-access[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -43,6 +44,7 @@
 <p class="upload-status" id="photo-status" role="status" aria-live="polite"></p>
 <figure class="upload-preview" id="photo-preview" hidden><img id="photo-image" alt="Выбранная фотография игрушки для Миши"></figure>
 </div>
+<div class="archive-access" id="archive-access" hidden tabindex="-1"><p>Что ж. Выглядит неплохо.<br>Окончательную оценку ему дадут зубами.</p><p>Открываю вам доступ к закрытому архиву. Внутри — место передачи Миши.</p><p>Осталась лишь одна формальность.</p><a class="case-cta" href="archive.html">ОТКРЫТЬ АРХИВ ↗</a></div>
 </div>
 <div class="transmission-foot"><span>SECURE CONNECTION</span><span>M–001</span></div>
 </section>
@@ -55,6 +57,9 @@ const status=document.getElementById('photo-status');
 const preview=document.getElementById('photo-preview');
 const image=document.getElementById('photo-image');
 const buttonText=document.getElementById('photo-button-text');
+const access=document.getElementById('archive-access');
+const unlock=()=>{try{sessionStorage.setItem('m001-ransom-confirmed','yes');}catch(e){}access.hidden=false;};
+try{if(sessionStorage.getItem('m001-ransom-confirmed')==='yes')access.hidden=false;}catch(e){}
 let photoURL=null;
 input.addEventListener('change',()=>{
 const file=input.files&&input.files[0];
@@ -67,8 +72,8 @@ return;
 if(photoURL)URL.revokeObjectURL(photoURL);
 preview.hidden=true;
 photoURL=URL.createObjectURL(file);
-image.onload=()=>{preview.hidden=false;status.textContent='Фото выкупа добавлено.';};
-image.onerror=()=>{preview.hidden=true;status.textContent='Фото выбрано: '+file.name+'. Предпросмотр этого формата недоступен на устройстве.';};
+image.onload=()=>{preview.hidden=false;status.textContent='Фото выкупа добавлено.';unlock();};
+image.onerror=()=>{preview.hidden=true;status.textContent='Фото выбрано: '+file.name+'. Предпросмотр этого формата недоступен на устройстве.';unlock();};
 status.textContent='Открываем фотографию…';
 image.src=photoURL;
 buttonText.textContent='ВЫБРАТЬ ДРУГОЕ ФОТО ↑';
