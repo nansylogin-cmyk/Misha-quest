@@ -22,7 +22,7 @@ input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');});
 form.addEventListener('submit',e=>{
 e.preventDefault();
 const value=input.value.trim();
-const correct=/^(?:141220|14122020)$/.test(value)||/^14([.\\/ -])12\\1(?:20|2020)$/.test(value);
+const correct=['141220','14122020',...['.','/','-',' '].flatMap(separator=>['20','2020'].map(year=>['14','12',year].join(separator)))].includes(value);
 if(correct){form.hidden=true;title.textContent='ДОСТУП РАЗРЕШЁН';result.hidden=false;result.focus();return;}
 feedback.textContent=errors[Math.min(attempts++,errors.length-1)];input.setAttribute('aria-invalid','true');input.focus();input.select();
 });
