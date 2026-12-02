@@ -6,6 +6,17 @@
 <meta name="theme-color" content="#080b11">
 <title>M–001 · Требования выкупа</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+.ransom-upload{margin-top:30px;padding-top:26px;border-top:1px solid var(--border)}
+.photo-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:50px;padding:15px 20px;border:1px solid #d98490;border-radius:8px;background:#b54c5c;color:#fff;font:700 12px var(--mono);letter-spacing:.02em;cursor:pointer;text-align:center}
+.photo-picker:hover{background:#d26775}.photo-picker:focus-within{outline:2px solid #f0b6ba;outline-offset:4px}
+.photo-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.letter .upload-note{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0 0}
+.letter .upload-status{font-size:13px;line-height:1.7;margin:14px 0 0;overflow-wrap:anywhere}
+.upload-preview{margin:18px 0 0;padding:8px;border:1px solid var(--border);border-radius:8px;background:#0c1119}
+.upload-preview img{display:block;width:100%;max-height:460px;object-fit:contain;border-radius:4px}
+.upload-preview[hidden]{display:none}
+</style>
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div>
@@ -27,10 +38,44 @@
 <p>Да, вы всё правильно прочитали. Не деньги. Не драгоценности. Игрушка.</p>
 <p>Купите такую, чтобы Миша была в восторге. Подойдите к выбору серьёзно: случайная ерунда у кассы может и не пройти проверку.</p>
 <p>Когда игрушка будет у вас — сфотографируйте её и загрузите фото сюда. После этого получите дальнейшие инструкции.</p>
+<div class="ransom-upload">
+<label class="photo-picker"><span id="photo-button-text">ЗАГРУЗИТЬ ФОТО ВЫКУПА ↑</span><input id="ransom-photo" type="file" accept="image/*,.heic,.heif" aria-label="Загрузить фото выкупа из галереи" aria-describedby="photo-note photo-status"></label>
+<p class="upload-note" id="photo-note">Выберите фотографию игрушки из галереи телефона.</p>
+<p class="upload-status" id="photo-status" role="status" aria-live="polite"></p>
+<figure class="upload-preview" id="photo-preview" hidden><img id="photo-image" alt="Выбранная фотография игрушки для Миши"></figure>
+</div>
 </div>
 <div class="transmission-foot"><span>SECURE CONNECTION</span><span>M–001</span></div>
 </section>
 <footer class="footer"><span>SECURE CONNECTION · M–001</span><span>СОДЕРЖИМОЕ СЕАНСА КОНФИДЕНЦИАЛЬНО</span></footer>
 </main>
+<script>
+(()=>{
+const input=document.getElementById('ransom-photo');
+const status=document.getElementById('photo-status');
+const preview=document.getElementById('photo-preview');
+const image=document.getElementById('photo-image');
+const buttonText=document.getElementById('photo-button-text');
+let photoURL=null;
+input.addEventListener('change',()=>{
+const file=input.files&&input.files[0];
+if(!file)return;
+if(!file.type.startsWith('image/')&&!/\.(jpe?g|png|gif|webp|heic|heif|avif|bmp)$/i.test(file.name)){
+status.textContent='Выберите фотографию в формате изображения.';
+input.value='';
+return;
+}
+if(photoURL)URL.revokeObjectURL(photoURL);
+preview.hidden=true;
+photoURL=URL.createObjectURL(file);
+image.onload=()=>{preview.hidden=false;status.textContent='Фото выкупа добавлено.';};
+image.onerror=()=>{preview.hidden=true;status.textContent='Фото выбрано: '+file.name+'. Предпросмотр этого формата недоступен на устройстве.';};
+status.textContent='Открываем фотографию…';
+image.src=photoURL;
+buttonText.textContent='ВЫБРАТЬ ДРУГОЕ ФОТО ↑';
+});
+window.addEventListener('pagehide',()=>{if(photoURL)URL.revokeObjectURL(photoURL);});
+})();
+</script>
 </body>
 </html>
