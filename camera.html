@@ -45,7 +45,7 @@ secondForm.addEventListener('submit',event=>{
 event.preventDefault();
 const answer=secondAnswer.value.trim().toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\s+/g,' ');
 if(answer==='паша'||answer==='павел'){showSecondUnlocked();try{localStorage.setItem('misha_case_pasha_unlocked','1');}catch(e){}}
-else{secondFeedback.textContent='НЕВЕРНО. Сравните то, что видно на записи, с материалами дела.';secondAnswer.setAttribute('aria-invalid','true');}
+else{secondFeedback.textContent='Неверно. Не хочу вмешиваться в ход расследования, но, кажется, вы только что исключили логику.';secondAnswer.setAttribute('aria-invalid','true');}
 });
 secondAnswer.addEventListener('input',()=>{secondFeedback.textContent='';secondAnswer.removeAttribute('aria-invalid');});
 for(let i=1;i<=4;i++){const photo=document.querySelector('[data-camera-image="'+i+'"]');const placeholder=document.querySelector('[data-camera-placeholder="'+i+'"]');photo.addEventListener('load',()=>{photo.hidden=false;placeholder.hidden=true;photo.setAttribute('data-lightbox',photo.src);photo.setAttribute('data-alt',photo.alt);markFrameReady(i);});photo.addEventListener('error',()=>{photo.hidden=true;placeholder.hidden=false;});if(photo.complete&&photo.naturalWidth){photo.hidden=false;placeholder.hidden=true;photo.setAttribute('data-lightbox',photo.src);photo.setAttribute('data-alt',photo.alt);markFrameReady(i);}}
