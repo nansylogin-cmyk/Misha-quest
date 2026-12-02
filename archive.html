@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b11"><title>M–001 · Закрытый архив</title><link rel="stylesheet" href="styles.css">
+<style>
+.archive-panel{margin:0 auto 35px;max-width:650px}.password-label{display:block;font:11px var(--mono);color:var(--muted);margin:24px 0 12px}.hint-button{border:0;background:transparent;color:#e4a1a6;text-decoration:underline;text-underline-offset:4px;padding:8px 0;font:13px var(--sans);cursor:pointer;margin-top:12px}.hint-button:focus-visible{outline:2px solid #e4a1a6;outline-offset:3px}.case-panel .hint{font-size:14px;color:#e4a1a6}.case-panel .address{font-size:clamp(23px,6vw,36px);color:var(--text);line-height:1.5;margin:0}.archive-panel [hidden]{display:none!important}.archive-title{font-size:clamp(32px,7vw,60px);overflow-wrap:anywhere}
+</style></head>
+<body><div class="noise" aria-hidden="true"></div><main class="shell">
+<header class="top"><a class="brand" href="index.html"><span class="brand-sign">◈</span><span><strong>M–001</strong><small>ENCRYPTED CHANNEL</small></span></a><div class="online"><span class="dot"></span>АКТИВНОЕ СОЕДИНЕНИЕ</div></header>
+<section class="hero"><div class="eyebrow"><span class="line"></span>ЗАКРЫТЫЙ АРХИВ / 007</div><h1 class="archive-title" id="archive-title">ВВЕДИТЕ<br><em>ПАРОЛЬ</em></h1></section>
+<section class="case-panel archive-panel" aria-label="Закрытый архив">
+<form id="password-form"><label class="password-label" for="archive-password">ПАРОЛЬ</label><div class="answer-row"><input id="archive-password" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" required aria-describedby="password-feedback"><button type="submit">ВОЙТИ</button></div><p class="answer-feedback" id="password-feedback" role="status" aria-live="polite"></p><button class="hint-button" type="button" id="hint-button" aria-expanded="false" aria-controls="password-hint">Что, нужна подсказка?</button><p class="hint" id="password-hint" hidden>Дата, которую вы оба должны знать.</p></form>
+<div id="archive-result" hidden tabindex="-1"><p class="address">Руставели, 14 кв. 128</p></div>
+</section><footer class="footer"><span>SECURE CONNECTION · M–001</span><span>СОДЕРЖИМОЕ СЕАНСА КОНФИДЕНЦИАЛЬНО</span></footer>
+</main><script>
+(()=>{
+let confirmed=false;try{confirmed=sessionStorage.getItem('m001-ransom-confirmed')==='yes';}catch(e){}
+if(!confirmed){location.replace('ransom.html');return;}
+const form=document.getElementById('password-form'),input=document.getElementById('archive-password'),feedback=document.getElementById('password-feedback'),hintButton=document.getElementById('hint-button'),hint=document.getElementById('password-hint'),result=document.getElementById('archive-result'),title=document.getElementById('archive-title');
+const errors=['Не совпало. Миша наверняка помнит ваш день рождения. Просто информация к размышлению.','Перебирать все даты — смелая стратегия. Надеюсь, у вас отменены планы на вечер.','Да боже мой. Это уже ни в какие ворота.'];
+let attempts=0;
+hintButton.addEventListener('click',()=>{hint.hidden=!hint.hidden;hintButton.setAttribute('aria-expanded',String(!hint.hidden));});
+input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');});
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const value=input.value.trim();
+const correct=/^(?:141220|14122020)$/.test(value)||/^14([.\\/ -])12\\1(?:20|2020)$/.test(value);
+if(correct){form.hidden=true;title.textContent='ДОСТУП РАЗРЕШЁН';result.hidden=false;result.focus();return;}
+feedback.textContent=errors[Math.min(attempts++,errors.length-1)];input.setAttribute('aria-invalid','true');input.focus();input.select();
+});
+})();
+</script></body></html>
