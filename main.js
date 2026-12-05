@@ -20,7 +20,7 @@
   };
   // Локальная временная подстановка видна только в этом браузере.
   try{const local=localStorage.getItem('misha_ozon_preview');if(local){showBarcode(local);return;}}catch(e){}
-  // Постоянный вариант: заменить файл assets/ozon-barcode.png на актуальный скриншот.
-  const permanent='assets/ozon-barcode.png?v=1';
+  // Постоянный вариант: заменить файл assets/ozon-barcode.jpeg на актуальный скриншот.
+  const permanent='assets/ozon-barcode.jpeg?v=1';
   const test=new Image();test.onload=()=>showBarcode(permanent);test.onerror=()=>slot.innerHTML=fallback;test.src=permanent;
 })();
